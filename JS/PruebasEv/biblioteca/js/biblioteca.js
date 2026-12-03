@@ -20,6 +20,7 @@ export class Biblioteca {
    * @param {string} texto que quieres agregar
    * @returns {void}
    */
+
   cargarDesdeTexto(texto) {
     //formo array con los libros
     const cadaLibro = texto.split("\n");
@@ -149,22 +150,22 @@ export class Biblioteca {
     return estadisticas;
   }
 
-   /**
-   * Muestra una tabla con la estatísticas 
-   * @returns {Void} 
-   */ 
+  /**
+   * Muestra una tabla con la estatísticas
+   * @returns {Void}
+   */
   mostrarEstatisticas() {
     const espacioEstadisticas = document.getElementById("estadisticas");
     const estadisticas = this.estadisticas();
-  
+
     let encabezados = "";
     let cantidades = "";
-  
+
     for (const [genero, cantidad] of estadisticas.porGenero) {
       encabezados += `<th>${genero}</th>`;
       cantidades += `<td>${cantidad}</td>`;
     }
-  
+
     espacioEstadisticas.innerHTML = `
       <table>
         <tr>
@@ -184,14 +185,14 @@ export class Biblioteca {
           ${cantidades}
         </tr>
       </table>`;
-    }
-     //RF4
+  }
+  //RF4
   /**Genera seccion con título
-   * Cada tarjeta muestra título, autor, año, páginas, género y estado. 
+   * Cada tarjeta muestra título, autor, año, páginas, género y estado.
    * Si la lista está vacía, muestra «No hay libros en esta sección»
    * @param {string} titulo título de la sección
    * @param {Libro[]} lista libros que se mostrarán
-   * @returns {Void} 
+   * @returns {Void}
    */
   pintarSeccion(titulo, lista) {
     //introduce código HTML dentro de un elemento de la página
@@ -225,10 +226,10 @@ export class Biblioteca {
     //NO =: al llamar a la funcion dos veces me borra el cintenido anterior
   }
 
-   /**Genera el índice
+  /**Genera el índice
    * Para ello, añado a cada seccion un id y luego creo el enlace con su título
-   * @returns {Void} 
-   */ 
+   * @returns {Void}
+   */
   pintarIndice() {
     //todos los elementos <section> de la página
     const secciones = document.querySelectorAll("section");
@@ -241,9 +242,6 @@ export class Biblioteca {
     });
   }
 }
-
-
-
 
 export const catalogo = new Biblioteca();
 catalogo.agregar(

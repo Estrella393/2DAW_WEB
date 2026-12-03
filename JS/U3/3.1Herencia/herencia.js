@@ -7,6 +7,10 @@ class Ordenador {
       throw new Error("El modelo es obligatorio");
     }
 
+    /*if (!marca||!modelo){
+         throw new Error("Son obligatorios");
+    }*/
+
     this.marca = marca;
     this.modelo = modelo;
     this.ram = ram;
