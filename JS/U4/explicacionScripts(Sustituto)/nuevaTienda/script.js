@@ -1,66 +1,93 @@
+let product_id = 0;
+let array_productos = [];
 
-let producto_id=0;
-let array_productos=[];
-
-class Product{
-    constructor(nombre, precio, ruta_imagen="./img/no_imagen.jpg"){
-        this.id= ++producto_id;
-        this.nombre=nombre;
-        this.precio=precio;
-        this.ruta_imagen=ruta_imagen;
+class Product {
+    constructor(nombre, precio, ruta_imagen="static/img/products/no_image.jpg") {
+        this.id = ++product_id;
+        this.nombre = nombre;
+        this.precio = precio.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
+        this.ruta_imagen = ruta_imagen;
     }
 }
 
+function crear_tarjeta(producto) {
+	//crear columna tarjeta
+	const card_col = document.createElement('div');
+	card_col.classList.add("col-12", "col-md-6", "col-lg-4");
 
+	//crear tarjeta
+	const card = document.createElement('div');
+	card.classList.add("card");
 
-function crear_tarjeta(producto){
-    const card_col= document.createElement('div');
-    card_col.classList= "col-12 col-md-6 col-lg-4";
+	//crear imagen
+	const imagen = document.createElement('img');
+	imagen.classList.add("card-img-top");
+	imagen.src = producto.ruta_imagen;
 
-    const card= document.createElement('div');
-    card_col.classList= "card";
+	//crear body card
+	const card_body = document.createElement('div');
+	card_body.classList.add("card-body");
 
-    const imagen= document.createElement('img');
-    imagen.classList= "card-img-top";
-    imagen.src=producto.ruta_imagen;
-
-
-    const card_body= document.createElement('div');
-    card_body.classList= "card-body";
-
-
-    const name_card= document.createElement('h5');
+	//crear h5
+	const name_card = document.createElement('h5');
     name_card.classList.add("card-title");
-    name_card.textContent= producto.nombre;
+	name_card.textContent = producto.nombre;
 
-    const precio= document.createElement('p');
-    precio.textContent= producto.precio;
+	//crear precio
+	const precio = document.createElement('p');
+	precio.classList.add("card-text");
+	precio.textContent = producto.precio;
 
-    const boton= document.createElement('a');
-    boton.classList.add("btn", "btn-primary");
-    boton.textContent="Comprar";
-    boton.href="#";
+	//crear boton
+	const boton = document.createElement('a');
+	boton.classList.add("btn", "btn-primary");
+	boton.textContent = "Comprar";
+    boton.href = "#";
 
-    card_body.append(name_card, precio, boton);/*el orden en el que quiero que aparec*/
-    card.append(imagen, card_body);
-    card_col.append(card);
+	card_body.append(name_card, precio, boton);
+	card.append(imagen, card_body);
+	card_col.append(card)
 
-    return(card_col);
-
-}
-const p1= new Product("Camiseta",50);
-const p2= new Product("Pantalón",50);
-const p3= new Product("Zapatillas para correr mucho",150);
-
-array_productos.push(p1,p2,p3);
-const espacio = document.querySelector('#lista_productos .row');
-
-for(pro of array_productos){
-    const nueva_carta=crear_tarjeta(pro);
-    espacio.append(nueva_carta);
+	return(card_col);
 }
 
+const product1 = new Product("Camiseta", 50)
+const product2 = new Product("Pantalón baggie", 55)
+const product3 = new Product("Zapatillas para correr mucho", 150)
 
+array_productos = [product1, product2, product3]
+const row_products = document.querySelector("#lista_productos .row");
+
+for (product of array_productos) {
+    const new_card = crear_tarjeta(product);
+    row_products.append(new_card);
+}
+
+const form= document.querySelector('#formulario_productos');
+form.addEventListener("sumbit", (event)=>{
+  event.preventDefault();
+  const nombre= form.querySelector('#input_nombre').value.trim();
+  const precio= form.querySelector('#input_precio').value.trim();
+  const imagen= form.querySelector('#input_imagen').value.trim();
+  let p="";
+  if(imagen===""){
+    let p=new Product(nombre, precio);
+  }
+  else{
+    let p=new Product(nombre, precio,imagen);
+  }
+  
+  array_productos.push(p);
+  const new_card = crear_tarjeta(p);
+  console.log(new_card);
+
+  const row_products = document.querySelector("#lista_productos .row");
+  row_products.append(new_card);
+  form.reset();
+
+
+
+})
 
 
 function add_product() {
