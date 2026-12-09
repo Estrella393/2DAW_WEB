@@ -2,7 +2,7 @@ let product_id = 0;
 let array_productos = [];
 
 class Product {
-    constructor(nombre, precio, ruta_imagen="static/img/products/no_image.jpg") {
+    constructor(nombre, precio, ruta_imagen="img/no_imagen.jpg") {
         this.id = ++product_id;
         this.nombre = nombre;
         this.precio = precio.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
